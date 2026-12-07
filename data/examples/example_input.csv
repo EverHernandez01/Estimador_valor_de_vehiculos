@@ -1,0 +1,6 @@
+Marca,Clase,Referencia1,Referencia2,Novedad,año_modelo,Cilindraje,Potencia,Peso,Combustible,Transmision,TipoCaja,Nacionalidad,CapacidadPasajeros,CapacidadCarga,Ejes,Puertas,AireAcondicionado,Importado,Servicio,PesoCategoria,precio
+PORSCHE,AUTOMOVIL,911 [991],GT3 RS,N,2016,3996,500,1420,GSL,4X2,TP,ALE,2,0,2,2,1,1,Particular,1,915000000.0
+CHEVROLET,AUTOMOVIL,SPARK [2],GO,N,2008,995,62,855,GSL,4X2,MT,COL,5,0,2,5,1,0,Particular,1,11900000.0
+TOYOTA,AUTOMOVIL,COROLLA [4],COUPE DX,N,1980,1290,74,0,GSL,4X2,MT,JAP,5,0,2,3,0,1,Particular,1,1400000.0
+VOLVO,BUS / BUSETA / MICROBUS,B430,R,N,2014,10800,430,0,DSL,6X2,AT,BRA,44,0,3,1,0,1,Publico,0,438000000.0
+HONDA,MOTOCICLETA,XL,125,M,1988,124,12,110,GSL,2X1,MT,JAP,2,0,2,0,0,1,Particular,1,650000.0

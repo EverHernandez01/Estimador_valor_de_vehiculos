@@ -1,0 +1,20 @@
+# Core pipeline
+pandas==2.3.3
+numpy==2.3.5
+scikit-learn==1.9.1
+pyarrow==26.0.1
+lightgbm==4.7.0
+matplotlib==3.10.0
+
+# CPU-only PyTorch: the dataset and MLP are small; no GPU is required.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+
+# Local web interface
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+jinja2==3.1.6
+python-multipart==0.0.34
+
+# Optional: to execute notebooks/01_exploration.ipynb
+# jupyterlab>=4.0

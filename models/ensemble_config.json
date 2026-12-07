@@ -1,0 +1,43 @@
+{
+  "blend": "linear",
+  "selection_metric": "val_mae",
+  "weights": {
+    "nn": 0.25,
+    "lightgbm_log": 0.55,
+    "lightgbm_l1": 0.2
+  },
+  "lightgbm_log_model": "models/lightgbm_model.txt",
+  "lightgbm_l1_model": "models/lightgbm_l1_model.txt",
+  "lightgbm_feature_columns": [
+    "marca_code",
+    "linea_code",
+    "version_code",
+    "clase_code",
+    "combustible_code",
+    "tipo_caja_code",
+    "nacionalidad_code",
+    "servicio_code",
+    "traccion_code",
+    "novedad_code",
+    "cilindraje",
+    "potencia",
+    "peso",
+    "edad",
+    "a\u00f1o_modelo",
+    "capacidad_pasajeros",
+    "capacidad_carga",
+    "ejes",
+    "puertas",
+    "novedad_ord",
+    "peso_categoria",
+    "es_4x4",
+    "aire_acondicionado_bin",
+    "importado_bin",
+    "peso_is_zero",
+    "potencia_is_zero",
+    "cilindraje_is_zero",
+    "ejes_is_zero",
+    "puertas_is_zero"
+  ],
+  "val_mae_cop": 4552271.885883312
+}

@@ -1,0 +1,282 @@
+==================================================================================================
+FASECOLDA - PHASE 1 DATA REPORT
+==================================================================================================
+Source file    : data/raw/Guia_CSV_251_2.csv
+Generated at   : 2026-12-05T01:48:01
+Shape          : 12,433 rows x 76 columns
+Memory (deep)  : 15.02 MiB
+
+==================================================================================================
+1. EXACT COLUMN NAMES (in order)
+==================================================================================================
+Novedad, Marca, Clase, Codigo, HomologoCodigo, Referencia1, Referencia2, Referencia3, Peso, IdServicio, Servicio, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, Bcpp, Importado, Potencia, TipoCaja, Cilindraje, Nacionalidad, CapacidadPasajeros, CapacidadCarga, Puertas, AireAcondicionado, Ejes, Estado, Combustible, Transmision, Um, PesoCategoria
+Columns with leading/trailing whitespace: none
+
+==================================================================================================
+2. DTYPES
+==================================================================================================
+int64    (62 columns): Peso, IdServicio, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, Bcpp, Importado, Potencia, Cilindraje, CapacidadPasajeros, CapacidadCarga, Puertas, AireAcondicionado, Ejes, Um, PesoCategoria
+object   (12 columns): Novedad, Marca, Clase, Referencia1, Referencia2, Referencia3, Servicio, TipoCaja, Nacionalidad, Estado, Combustible, Transmision
+string   ( 2 columns): Codigo, HomologoCodigo
+
+==================================================================================================
+3. HEAD (first 3 rows, transposed)
+==================================================================================================
+                                 0                 1               2
+Novedad                          M                 M               M
+Marca                        ALEKO    AMERICAN MOTOR  AMERICAN MOTOR
+Clase                    AUTOMOVIL  CAMIONETA PASAJ.         CAMPERO
+Codigo                    00101001          00206001        00208003
+HomologoCodigo                <NA>              <NA>            <NA>
+Referencia1                   2141             EAGLE        WRANGLER
+Referencia2                    1.6            SUMMIT             4.2
+Referencia3         MT 1600CC TAXI   AT 2400CC LX 4P   MT 4200CC CAB
+Peso                          1380                 0            1100
+IdServicio                       2                 1               1
+Servicio                   Publico        Particular      Particular
+1970                             0                 0               0
+1971                             0                 0               0
+1972                             0                 0               0
+1973                             0                 0               0
+1974                             0                 0               0
+1975                             0                 0               0
+1976                             0                 0               0
+1977                             0                 0               0
+1978                             0                 0               0
+1979                             0                 0               0
+1980                             0                 0               0
+1981                             0                 0               0
+1982                             0                 0               0
+1983                             0                 0               0
+1984                             0                 0               0
+1985                             0                 0               0
+1986                             0                 0               0
+1987                             0                 0               0
+1988                             0                 0               0
+1989                             0                 0               0
+1990                             0                 0               0
+1991                             0                 0           11900
+1992                             0              6100           12800
+1993                           200              6500           13700
+1994                             0              7000               0
+1995                             0              7500               0
+1996                             0                 0               0
+1997                             0                 0               0
+1998                             0                 0               0
+1999                             0                 0               0
+2000                             0                 0               0
+2001                             0                 0               0
+2002                             0                 0               0
+2003                             0                 0               0
+2004                             0                 0               0
+2005                             0                 0               0
+2006                             0                 0               0
+2007                             0                 0               0
+2008                             0                 0               0
+2009                             0                 0               0
+2010                             0                 0               0
+2011                             0                 0               0
+2012                             0                 0               0
+2013                             0                 0               0
+2014                             0                 0               0
+2015                             0                 0               0
+2016                             0                 0               0
+2017                             0                 0               0
+2018                         12200             43800           81600
+Bcpp                         15300             54800          102000
+Importado                        1                 1               1
+Potencia                        82                 0             120
+TipoCaja                        MT                AT              MT
+Cilindraje                    1570              2351            2400
+Nacionalidad                   RUS               NaN             USA
+CapacidadPasajeros               5                 5               5
+CapacidadCarga                   0                 0               0
+Puertas                          5                 5               3
+AireAcondicionado                0                 0               1
+Ejes                             2                 2               2
+Estado                      Activo            Activo          Activo
+Combustible                    GSL               NaN             NaN
+Transmision                    4X2               NaN             4X4
+Um                               0                 0               0
+PesoCategoria                    1                 1               1
+
+==================================================================================================
+4. MISSING VALUES PER COLUMN
+==================================================================================================
+column                   nulls       pct
+HomologoCodigo          12,433   100.00%
+Combustible                726     5.84%
+Transmision                700     5.63%
+TipoCaja                   390     3.14%
+Nacionalidad                76     0.61%
+
+Columns with zero nulls (71):
+  Novedad, Marca, Clase, Codigo, Referencia1, Referencia2, Referencia3, Peso, IdServicio
+  Servicio, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983
+  1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998
+  1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013
+  2014, 2015, 2016, 2017, 2018, Bcpp, Importado, Potencia, Cilindraje, CapacidadPasajeros
+  CapacidadCarga, Puertas, AireAcondicionado, Ejes, Estado, Um, PesoCategoria
+Fully empty columns: ['HomologoCodigo']
+
+==================================================================================================
+5. CARDINALITY OF CATEGORICAL VARIABLES
+==================================================================================================
+Marca               :    371 unique |      0 null | top: 'CHEVROLET'=953, 'MERCEDES BENZ'=505, 'HYUNDAI'=494
+Referencia1         :  2,887 unique |      0 null | top: 'PLATAFORMA'=110, 'TANQUE'=109, 'LUV'=91
+Referencia2         :  4,853 unique |      0 null | top: 'GL'=120, 'GLS'=113, 'ESTACAS'=111
+Referencia3         :  3,779 unique |      0 null | top: '3 EJES'=211, '2 EJES'=169, 'MT 1600CC'=153
+Clase               :     19 unique |      0 null | top: 'AUTOMOVIL'=3,970, 'MOTOCICLETA'=1,491, 'CAMIONETA PASAJ.'=1,198
+Combustible         :      6 unique |    726 null | top: 'GSL'=8,161, 'DSL'=3,495, nan=726
+Transmision         :     12 unique |    700 null | top: '4X2'=7,603, '4X4'=2,147, '2X1'=1,402
+TipoCaja            :      4 unique |    390 null | top: 'MT'=8,585, 'AT'=1,987, 'TP'=1,471
+Nacionalidad        :     29 unique |     76 null | top: 'COL'=1,982, 'CHI'=1,810, 'JAP'=1,535
+Novedad             :      3 unique |      0 null | top: 'M'=5,842, 'N'=5,589, 'A'=1,002
+Servicio            :      2 unique |      0 null | top: 'Particular'=9,620, 'Publico'=2,813
+Estado              :      1 unique |      0 null | top: 'Activo'=12,433
+AireAcondicionado   :      2 unique |      0 null | top: 1=6,839, 0=5,594
+IdServicio          :      2 unique |      0 null | top: 1=9,620, 2=2,813
+
+==================================================================================================
+6. PRICE COLUMNS (model years 1970-2018)
+==================================================================================================
+Year columns found   : 49 / 49
+Year columns missing : none
+
+Total year cells     : 609,217
+  null cells         : 0
+  zero cells         : 545,741 (89.58% of all cells)
+  negative cells     : 0
+  positive cells     : 63,476 (10.42% of all cells)
+
+Distribution of STRICTLY POSITIVE prices (units as stored):
+  count   : 63,476
+  mean    : 50,064.77
+  min     : 30.00
+  p1      : 700.00
+  p5      : 2,900.00
+  p25     : 12,600.00
+  median  : 31,100.00
+  p75     : 64,325.00
+  p95     : 158,500.00
+  p99     : 296,750.00
+  max     : 1,750,000.00
+  IQR     : 51,725.00
+  values > p99 (296,750.00): 635
+  vehicles with no positive price in any year: 0
+
+Non-zero values per model year (count):
+  1970=55 | 1971=68 | 1972=72 | 1973=88 | 1974=97 | 1975=106 | 1976=110
+  1977=117 | 1978=135 | 1979=151 | 1980=229 | 1981=236 | 1982=259 | 1983=259
+  1984=269 | 1985=308 | 1986=345 | 1987=373 | 1988=423 | 1989=441 | 1990=551
+  1991=636 | 1992=853 | 1993=1,098 | 1994=1,194 | 1995=1,339 | 1996=1,281 | 1997=1,442
+  1998=1,422 | 1999=1,361 | 2000=1,301 | 2001=1,376 | 2002=1,460 | 2003=1,585 | 2004=1,738
+  2005=2,022 | 2006=2,256 | 2007=2,551 | 2008=2,830 | 2009=2,356 | 2010=1,999 | 2011=2,218
+  2012=2,258 | 2013=2,300 | 2014=2,100 | 2015=2,165 | 2016=1,759 | 2017=1,451 | 2018=12,433
+
+Top 10 highest positive prices:
+    1,750,000.00 | 2018 | BMW / AUTOMOVIL / 760Li E67 HIGH SECURITY | codigo=00801172
+    1,476,200.00 | 2018 | CHEVROLET / CARROTANQUE / C70 189 TBI | codigo=01610005
+    1,273,900.00 | 2016 | FERRARI / AUTOMOVIL / 488 GTB | codigo=36001003
+    1,273,900.00 | 2018 | FERRARI / AUTOMOVIL / 488 GTB | codigo=36001003
+    1,083,000.00 | 2018 | FERRARI / AUTOMOVIL / 458 ITALIA | codigo=36001002
+    1,030,900.00 | 2018 | PORSCHE / AUTOMOVIL / 911 [991] R | codigo=07801068
+      949,700.00 | 2018 | FERRARI / AUTOMOVIL / CALIFORNIA COUPE CONVERTIBLE | codigo=36001001
+      915,000.00 | 2016 | PORSCHE / AUTOMOVIL / 911 [991] GT3 RS | codigo=07801060
+      915,000.00 | 2017 | PORSCHE / AUTOMOVIL / 911 [991] GT3 RS | codigo=07801060
+      915,000.00 | 2018 | PORSCHE / AUTOMOVIL / 911 [991] GT3 RS | codigo=07801060
+
+Auxiliary columns excluded from modelling by the brief:
+  Bcpp: nulls=0, zeros=0, min=1,800.00, median=76,300.00, max=2,187,500.00
+  Importado: nulls=0, values={1: 10452, 0: 1981}
+  correlation(Bcpp, '2018') on positive pairs: 0.9988 (n=12,433)
+
+==================================================================================================
+7. VEHICLE IDENTIFIER (Codigo) AND ROW MULTIPLICITY
+==================================================================================================
+Rows                    : 12,433
+Unique Codigo values    : 12,433
+Codigo string lengths   : 8 chars=12,433
+Codes with multiple rows: 0 (0.00% of rows)
+Rows-per-code distribution (only codes with >1 row):
+  
+Top 5 codes by row count:
+  00101001: 1 rows | ALEKO / AUTOMOVIL / 2141
+  00206001: 1 rows | AMERICAN MOTOR / CAMIONETA PASAJ. / EAGLE
+  00208003: 1 rows | AMERICAN MOTOR / CAMPERO / WRANGLER
+  00208004: 1 rows | AMERICAN MOTOR / CAMPERO / WRANGLER
+  00317003: 1 rows | AUTECO / MOTOCICLETA / SUMA
+Codes with more than one Novedad value: 0
+Exact duplicate rows (all columns): 0
+Duplicate rows ignoring Codigo: 1
+
+Repeated line/version groups (potential leakage if split only by Codigo):
+  Marca                                           :    371 groups |    294 with >1 code | max 953 codes
+  Marca + Referencia1                             :  3,290 groups |  1,874 with >1 code | max 91 codes
+  Marca + Referencia1 + Referencia2               :  8,045 groups |  2,322 with >1 code | max 18 codes
+
+==================================================================================================
+8. NUMERIC SPECIFICATION SANITY CHECK
+==================================================================================================
+column                 nulls   zeros           min        median             max
+Cilindraje                 0     742          0.00      1,998.00       15,950.00
+Potencia                   0   1,080          0.00        122.00          662.00
+Peso                       0   1,805          0.00      1,355.00       41,000.00
+Ejes                       0      68          0.00          2.00            4.00
+Puertas                    0   2,119          0.00          3.00            6.00
+CapacidadPasajeros         0     565          0.00          5.00           80.00
+CapacidadCarga             0   9,460          0.00          0.00       45,000.00
+
+==================================================================================================
+9. DISCREPANCIES / NOTES VS. PROJECT BRIEF
+==================================================================================================
+- Codigo is stored as an 8-digit zero-padded string; it is loaded with dtype=str to preserve leading zeros.
+- There is no 'Linea' column. The reference columns are Referencia1, Referencia2 and Referencia3.
+- Zero values in the 1970-2018 columns mean 'no value recorded for that year', not a real zero price.
+- Price units: values are consistent with thousands of COP (2018 median 61,900.00 = ~61.9 million COP; a 2018 Audi A7 = 359,900 = ~359.9 million COP). Confirm the unit before training.
+- Bcpp is a numeric price-like column (not binary); Importado is a binary flag.
+- HomologoCodigo is completely empty (100% null).
+- Transmision has 11 non-null values including case variants (4X2/4x2, 6X4/6x4) plus NaN; the brief's es_4x4 rule maps only 4X4 to 1.
+- Combustible has five codes (GSL, DSL, GAS, ELT, HBD), not only gasoline/diesel.
+- Nacionalidad has missing values and 20+ codes, including 'RUS', 'COL', 'CHI', 'JAP', 'ALE', 'KOR'.
+- Some categorical columns may need an explicit 'UNKNOWN' bucket in Phase 2.
+
+==================================================================================================
+10. CRITICAL FINDING: THE '2018' COLUMN IS NOT A NORMAL MODEL YEAR
+==================================================================================================
+- All 12,433 / 12,433 rows have a positive 2018 value.
+- 10,982 rows have 2018 > 0 while 2017 == 0.
+- 3,082 rows have some value in 1970-1999; 3,082 of them also have 2018 > 0.
+- Only 105 rows have 2018 as their only positive year; 12,328 rows have at least one 1970-2017 value.
+- Bcpp / 2018 ratio: p1=1.1484, median=1.2500, p99=1.2609; corr(Bcpp, 2018)=0.9988.
+- Bcpp is documented externally (Verifik Fasecolda API) as 'precio comercial base'.
+- Examples (value units as stored):
+    TOYOTA COROLLA [6] 1.3L : 1987=2,500 ... 1991=3,300; 2018=23,800; Bcpp=29,800
+    FORD MUSTANG [3] COUPE  : 1979=3,400, 1980=3,700, 1981=4,000; 2018=55,400; Bcpp=69,300
+    DODGE D600 (bus)        : 1970=4,000 ... 1990=16,200; 2018=79,500; Bcpp=91,400
+- Most likely interpretation: 2018 behaves as the CURRENT commercial value of each reference;
+  the 1970-2017 columns hold historical values (model-year or valuation-year semantics; to confirm).
+  Melting 2018 as año_modelo would create a fake 2018 model-year observation for every vehicle.
+- Price scale: values are thousands of COP (median positive 2018 value 61,900.00 = ~61.9 million COP).
+
+==================================================================================================
+11. DECISIONS NEEDED BEFORE PHASE 2
+==================================================================================================
+1. Target definition. The brief says melt 1970-2018 as model years, but 2018 is universal.
+   Options: (A) follow the brief literally; (B) exclude 2018 from the melt and use 1970-2017;
+   (C) use 2018 as the current-value target and derive the model year from the row;
+   (D) treat all year columns as valuation years and predict the 2018 value.
+2. Price unit. Confirm that stored values are thousands of COP and must be multiplied by 1,000.
+3. Split. All 12,433 Codigo values are unique, so splitting by Codigo is a random row split.
+   The same line/version appears under multiple codes; split by Marca+Referencia1+Referencia2
+   (or by a line key) to avoid group leakage.
+4. Reference features. Confirm whether 'Linea' means Referencia1 (2,887 values), Referencia2
+   (4,853) or the combination of both.
+5. Missing numeric specs. Zeros in Peso, Potencia, Cilindraje and Puertas may encode missing data;
+   decide whether to impute or keep zero as a valid value.
+6. Drop candidates: HomologoCodigo (100% null), Estado (constant 'Activo'), IdServicio (duplicates
+   Servicio), Um, and Bcpp/year columns as features (leakage).
+
+==================================================================================================
+END OF REPORT
+==================================================================================================

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimador de valor — Fasecolda</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Fasecolda · Modelo de regresión</span>
+        <h1>Estimador de valor de vehículos</h1>
+        <p>
+          Ingresá las características del vehículo y el año-modelo. El modelo estima
+          el valor comercial de referencia en pesos colombianos.
+        </p>
+      </div>
+      <div class="hero-badges">
+        <div class="badge"><span>MAE test</span><strong>{{ metrics.mae_formatted }}</strong></div>
+        <div class="badge"><span>MAPE</span><strong>{{ "%.2f"|format(metrics.mape_pct) }}%</strong></div>
+        <div class="badge"><span>R²</span><strong>{{ "%.3f"|format(metrics.r2) }}</strong></div>
+      </div>
+    </header>
+
+    {% if error %}
+    <div class="alert error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+    <section class="result-card" aria-live="polite">
+      <div class="result-heading">
+        <span class="eyebrow">Valor estimado</span>
+        <span class="pill">Año-modelo {{ values['año_modelo'] }}</span>
+      </div>
+      <div class="result-price">{{ result.prediction_formatted }}</div>
+      <div class="result-range">Rango orientativo: {{ result.range_formatted }}</div>
+      <div class="result-meta">
+        <span>MAE del test: {{ result.mae_formatted }}{% if result.mae_pct_median is not none %} ({{ "%.1f"|format(result.mae_pct_median) }}% de la mediana){% endif %}</span>
+        <span>MAPE: {{ "%.2f"|format(result.mape_pct) }}%</span>
+        <span>R²: {{ "%.3f"|format(result.r2) }}</span>
+      </div>
+      <p class="hint">
+        El rango es ± el error medio absoluto del test; no es un intervalo de confianza.
+      </p>
+      {% if result.floored %}
+      <p class="hint">
+        La predicción antes del piso fue {{ result.raw_prediction_formatted }}; se aplicó el piso de $ 30.000 COP.
+      </p>
+      {% endif %}
+      {% if result.warnings %}
+      <ul class="warnings">
+        {% for warning in result.warnings %}<li>{{ warning }}</li>{% endfor %}
+      </ul>
+      {% endif %}
+      <a class="button secondary" href="/">Nueva estimación</a>
+    </section>
+    {% endif %}
+
+    <form class="card" method="post" action="/predict">
+      <div class="form-heading">
+        <h2>Datos del vehículo</h2>
+        <p>
+          Los campos con <span class="required">*</span> son obligatorios. Marca,
+          línea y versión tienen sugerencias; también podés escribir una variante.
+        </p>
+      </div>
+
+      <fieldset>
+        <legend>Identificación</legend>
+        <div class="grid two">
+          <div class="field">
+            <label for="Marca">Marca <span class="required">*</span></label>
+            <select id="Marca" name="Marca" required>
+              <option value="" disabled {% if not values.Marca %}selected{% endif %}>Seleccioná una marca…</option>
+              {% for option in options.marca %}
+              <option value="{{ option }}" {% if values.Marca == option %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+            <p class="field-hint">Marcas con representación suficiente en el entrenamiento.</p>
+          </div>
+          <div class="field">
+            <label for="Referencia1">Línea (Referencia1) <span class="required">*</span></label>
+            <select id="Referencia1" name="Referencia1" required>
+              <option value="" disabled {% if not values.Referencia1 %}selected{% endif %}>Seleccioná una línea…</option>
+              {% for option in options.linea %}
+              <option value="{{ option }}" {% if values.Referencia1 == option %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+            <p class="field-hint">Líneas conocidas por el modelo; elegí una coherente con la marca.</p>
+          </div>
+          <div class="field">
+            <label for="Referencia2">Versión / motor (Referencia2)</label>
+            <input id="Referencia2" name="Referencia2" list="version-options" value="{{ values.Referencia2 }}"
+                   autocomplete="off" placeholder="Ej. 1.0">
+            <datalist id="version-options">
+              {% for option in options.version %}<option value="{{ option }}"></option>{% endfor %}
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="Clase">Clase</label>
+            <select id="Clase" name="Clase">
+              {% for option in options.clase %}
+              <option value="{{ option }}" {% if values.Clase == option %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="año_modelo">Año-modelo <span class="required">*</span></label>
+            <input id="año_modelo" name="año_modelo" type="number" min="1970" max="2017" step="1"
+                   value="{{ values['año_modelo'] }}" required>
+            <p class="field-hint">El modelo fue entrenado con 1970–2017.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Especificaciones técnicas</legend>
+        <div class="grid three">
+          <div class="field">
+            <label for="Cilindraje">Cilindraje (cc)</label>
+            <input id="Cilindraje" name="Cilindraje" type="number" min="0" step="1"
+                   value="{{ values.Cilindraje }}">
+          </div>
+          <div class="field">
+            <label for="Potencia">Potencia (HP)</label>
+            <input id="Potencia" name="Potencia" type="number" min="0" step="1"
+                   value="{{ values.Potencia }}">
+          </div>
+          <div class="field">
+            <label for="Peso">Peso (kg)</label>
+            <input id="Peso" name="Peso" type="number" min="0" step="1"
+                   value="{{ values.Peso }}">
+          </div>
+          <div class="field">
+            <label for="Combustible">Combustible</label>
+            <select id="Combustible" name="Combustible">
+              {% for option in options.combustible %}
+              <option value="{{ option }}" {% if values.Combustible == option %}selected{% endif %}>
+                {{ labels.combustible.get(option, option) }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="Transmision">Transmisión</label>
+            <select id="Transmision" name="Transmision">
+              {% for option in options.traccion %}
+              <option value="{{ option }}" {% if values.Transmision == option %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="TipoCaja">Tipo de caja</label>
+            <select id="TipoCaja" name="TipoCaja">
+              {% for option in options.tipo_caja %}
+              <option value="{{ option }}" {% if values.TipoCaja == option %}selected{% endif %}>
+                {{ labels.tipo_caja.get(option, option) }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="Nacionalidad">Nacionalidad</label>
+            <select id="Nacionalidad" name="Nacionalidad">
+              {% for option in options.nacionalidad %}
+              <option value="{{ option }}" {% if values.Nacionalidad == option %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="CapacidadPasajeros">Capacidad de pasajeros</label>
+            <input id="CapacidadPasajeros" name="CapacidadPasajeros" type="number" min="0" step="1"
+                   value="{{ values.CapacidadPasajeros }}">
+          </div>
+          <div class="field">
+            <label for="CapacidadCarga">Capacidad de carga (kg)</label>
+            <input id="CapacidadCarga" name="CapacidadCarga" type="number" min="0" step="1"
+                   value="{{ values.CapacidadCarga }}">
+          </div>
+          <div class="field">
+            <label for="Ejes">Ejes</label>
+            <input id="Ejes" name="Ejes" type="number" min="0" step="1"
+                   value="{{ values.Ejes }}">
+          </div>
+          <div class="field">
+            <label for="Puertas">Puertas</label>
+            <input id="Puertas" name="Puertas" type="number" min="0" step="1"
+                   value="{{ values.Puertas }}">
+          </div>
+          <div class="field checkbox-field">
+            <label class="checkbox">
+              <input type="checkbox" name="aire_acondicionado" {% if values.AireAcondicionado %}checked{% endif %}>
+              <span>Aire acondicionado</span>
+            </label>
+          </div>
+          <div class="field checkbox-field">
+            <label class="checkbox">
+              <input type="checkbox" name="importado" {% if values.Importado %}checked{% endif %}>
+              <span>Importado</span>
+            </label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Uso y categoría</legend>
+        <div class="grid three">
+          <div class="field">
+            <label for="Servicio">Servicio</label>
+            <select id="Servicio" name="Servicio">
+              {% for option in options.servicio %}
+              <option value="{{ option }}" {% if values.Servicio == option %}selected{% endif %}>
+                {{ labels.servicio.get(option, option) }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="field">
+            <label for="Novedad">Novedad</label>
+            <select id="Novedad" name="Novedad">
+              {% for option in options.novedad %}
+              <option value="{{ option }}" {% if values.Novedad == option %}selected{% endif %}>
+                {{ labels.novedad.get(option, option) }}
+              </option>
+              {% endfor %}
+            </select>
+            <p class="field-hint">Ordinal del brief: N=2, M=1, A=0.</p>
+          </div>
+          <div class="field">
+            <label for="PesoCategoria">Categoría de peso</label>
+            <select id="PesoCategoria" name="PesoCategoria">
+              {% for option in peso_categories %}
+              <option value="{{ option }}" {% if values.PesoCategoria|string == option %}selected{% endif %}>{{ option }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button class="button primary" type="submit">Estimar valor</button>
+        <a class="button ghost" href="/">Limpiar</a>
+      </div>
+    </form>
+
+    <footer class="footer">
+      <p>Modelo: {{ model_description }}, entrenado con la guía Fasecolda 1970–2017.</p>
+      <p>La estimación es una referencia estadística; no reemplaza una tasación profesional.</p>
+    </footer>
+  </div>
+</body>
+</html>

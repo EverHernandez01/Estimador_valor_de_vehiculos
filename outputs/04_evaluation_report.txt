@@ -1,0 +1,153 @@
+==================================================================================================
+FASECOLDA - PHASE 4 EVALUATION REPORT
+==================================================================================================
+Generated at        : 2026-12-07T13:13:24
+Test rows           : 7,984
+Test vehicles       : 1,825
+Test price median   : 24,400,000 COP (24.40M)
+Test price mean     : 41,666,909 COP (41.67M)
+Test price max      : 915,000,000 COP (915.00M)
+Selected NN         : mse | batch=64 | target=log1p | hidden=[512, 512, 512, 512, 512, 512] residual=True | 10 cat + 19 numeric features
+LightGBM features   : 29 (10 categorical)
+
+==================================================================================================
+1. NEURAL NETWORK TEST METRICS
+==================================================================================================
+Target transform    : log1p (metrics back-transformed to COP)
+MAE                 : 5,660,230 COP (5.66M)
+RMSE                : 11,723,697 COP (11.72M)
+MAPE                : 17.23%
+R²                  : 0.9490
+Bias (pred - real)  : -2,220,823 COP
+Raw NN MAPE         : 17.87% (before the positivity floor)
+Positivity floor    : 30,000 COP | 17 NN predictions clipped (15 negative) | LightGBM clipped: 0
+
+Interpretation: on average the NN is off by 5.66M COP (23.2% of the test median price).
+RMSE is 2.07x the MAE, which indicates that a few expensive vehicles dominate the largest errors.
+
+==================================================================================================
+2. LIGHTGBM BASELINE TEST METRICS
+==================================================================================================
+Best params         : num_leaves=63 | learning_rate=0.05 | min_child_samples=20
+Best iteration      : 2776 | val MAPE=14.08% | val RMSE(log)=0.1726 | time=10.2s
+Target transform    : log1p (selected by validation MAPE)
+MAE                 : 5,063,697 COP (5.06M)
+RMSE                : 11,276,962 COP (11.28M)
+MAPE                : 17.14%
+Raw MAPE            : 17.14% (before the positivity floor)
+R²                  : 0.9529
+Bias (pred - real)  : -1,136,880 COP
+
+Grid candidates:
+  candidate 1: num_leaves=31 | lr=0.05 | best_iter=2157 | val MAPE=14.48%
+  candidate 2: num_leaves=63 | lr=0.05 | best_iter=2776 | val MAPE=14.08%
+  candidate 3: num_leaves=127 | lr=0.03 | best_iter=1516 | val MAPE=14.15%
+
+==================================================================================================
+3. NN VS LIGHTGBM COMPARISON
+==================================================================================================
+metric                            NN                LightGBM      delta (LGBM vs NN)
+MAE                        5,660,230               5,063,697                 -10.54%
+RMSE                      11,723,697              11,276,962                  -3.81%
+MAPE (%)                      17.23%                  17.14%                  -0.10 pp
+R²                            0.9490                  0.9529                 +0.0038
+
+Winner by RMSE      : LightGBM (LightGBM RMSE 11.28M vs NN 11.72M)
+Winner by MAPE      : LightGBM (LightGBM MAPE 17.14% vs NN 17.23%)
+Conclusion: with the positivity floor the NN wins 0 of 4 metrics. Raw NN MAPE before the floor: 17.87%; 17 NN predictions clipped (15 negative).
+
+==================================================================================================
+3b. ENSEMBLE: NN + LIGHTGBM LOG1P + LIGHTGBM L1 (LINEAR BLEND)
+==================================================================================================
+Weights             : nn=0.25 | lightgbm_log=0.55 | lightgbm_l1=0.20 (chosen on validation MAE 4,552,272 COP)
+LightGBM L1         : num_leaves=127 | best_iter=6971 | val MAE=5,020,839 COP | time=42.5s
+model                        MAE              RMSE      MAPE        R²
+NN                     5,660,230        11,723,697    17.23%    0.9490
+LightGBM log           5,063,697        11,276,962    17.14%    0.9529
+LightGBM L1            5,379,728        13,774,361    19.54%    0.9297
+Ensemble               4,870,608        10,830,673    15.99%    0.9565
+
+The CLI and web app serve this ensemble using models/ensemble_config.json.
+
+==================================================================================================
+4. CHANGE VS LINEAR-TARGET BASELINE
+==================================================================================================
+metric             linear target          log1p target             delta
+MAE                    5,482,511             5,660,230             +3.2%
+RMSE                  11,130,896            11,723,697             +5.3%
+MAPE                      24.66%                17.23%           -7.42 pp
+R²                        0.9541                0.9490           -0.0050
+
+Negative MAE/RMSE/MAPE deltas improve; a positive R² delta improves. This section compares NN targets only.
+
+==================================================================================================
+5. TOP 10 NN PREDICTION ERRORS
+==================================================================================================
+ 1. 07801060 | PORSCHE / AUTOMOVIL / 911 [991] GT3 RS | 2016
+    real=915,000,000 COP (915.00M) | pred=754,852,132 COP (754.85M) | abs error=160,147,868 COP (160.15M) | APE=17.5%
+ 2. 08111012 | SCANIA / CHASIS / K250 IB | 2016
+    real=320,200,000 COP (320.20M) | pred=163,355,177 COP (163.36M) | abs error=156,844,823 COP (156.84M) | APE=49.0%
+ 3. 05801293 | MERCEDES BENZ / AUTOMOVIL / S 400 [W222] | 2016
+    real=349,900,000 COP (349.90M) | pred=210,194,676 COP (210.19M) | abs error=139,705,324 COP (139.71M) | APE=39.9%
+ 4. 00601122 | AUDI / AUTOMOVIL / R8 4.2 FSI QUATTRO Rtronic | 2009
+    real=256,000,000 COP (256.00M) | pred=129,942,743 COP (129.94M) | abs error=126,057,257 COP (126.06M) | APE=49.2%
+ 5. 00801366 | BMW / AUTOMOVIL / 640I F06 GRAN COUPE | 2015
+    real=283,100,000 COP (283.10M) | pred=162,963,634 COP (162.96M) | abs error=120,136,366 COP (120.14M) | APE=42.4%
+ 6. 07801052 | PORSCHE / AUTOMOVIL / 911 [991] TARGA 4 | 2015
+    real=500,000,000 COP (500.00M) | pred=379,937,946 COP (379.94M) | abs error=120,062,054 COP (120.06M) | APE=24.0%
+ 7. 00601160 | AUDI / AUTOMOVIL / R8 4.2 FSI QUATTRO STRONIC | 2012
+    real=304,000,000 COP (304.00M) | pred=185,463,984 COP (185.46M) | abs error=118,536,016 COP (118.54M) | APE=39.0%
+ 8. 00601160 | AUDI / AUTOMOVIL / R8 4.2 FSI QUATTRO STRONIC | 2013
+    real=326,200,000 COP (326.20M) | pred=207,943,405 COP (207.94M) | abs error=118,256,595 COP (118.26M) | APE=36.3%
+ 9. 00801366 | BMW / AUTOMOVIL / 640I F06 GRAN COUPE | 2014
+    real=263,900,000 COP (263.90M) | pred=146,641,949 COP (146.64M) | abs error=117,258,051 COP (117.26M) | APE=44.4%
+10. 00601160 | AUDI / AUTOMOVIL / R8 4.2 FSI QUATTRO STRONIC | 2014
+    real=350,000,000 COP (350.00M) | pred=233,777,820 COP (233.78M) | abs error=116,222,180 COP (116.22M) | APE=33.2%
+
+These are mostly high-value or rare vehicles; they explain why RMSE is much larger than MAE.
+
+==================================================================================================
+6. LIGHTGBM FEATURE IMPORTANCE (TOP 10, GAIN)
+==================================================================================================
+  edad                            85,249.3
+  potencia                        82,225.4
+  marca_code                      35,927.2
+  combustible_code                32,349.9
+  clase_code                      24,427.2
+  linea_code                      23,139.6
+  cilindraje                      18,242.8
+  tipo_caja_code                  11,282.8
+  peso                             8,399.1
+  año_modelo                       5,864.9
+
+==================================================================================================
+7. SAVED ARTIFACTS
+==================================================================================================
+Report              : outputs/04_evaluation_report.txt
+Metrics JSON        : outputs/metrics.json
+Top-10 errors CSV   : outputs/top10_errors.csv
+Pred vs actual plot : outputs/figures/pred_vs_actual.png
+Residuals plot      : outputs/figures/residuals.png
+LightGBM model      : models/lightgbm_model.txt
+LightGBM L1 model   : models/lightgbm_l1_model.txt
+Ensemble config     : models/ensemble_config.json
+Loss curve (Phase 3): outputs/figures/loss_curve.png
+
+==================================================================================================
+8. NOTES
+==================================================================================================
+- The test split was used for the first time in this phase; no tuning used it.
+- LightGBM uses the same feature information as the NN (raw numerics instead of scaled numerics) and, like the NN, fits log1p(precio_millones).
+- The ensemble is a linear blend of the NN, LightGBM log1p and LightGBM L1 (raw millones); its weights are chosen on validation MAE, never on test.
+- The NN is trained on log1p(precio_millones), so its loss penalises relative error; metrics are back-transformed with expm1.
+- MAPE is sensitive to cheap vehicles; MAE/RMSE in COP are the primary absolute metrics.
+- A 30,000 COP floor is applied to both models at inference as a safety net; with the log1p target the NN rarely needs it.
+- The raw (unfloored) NN metrics are in metrics.json; the headline table uses the floored predictions.
+- The top-10 table is sorted by absolute error in COP, not by percentage error.
+- The NN still under-predicts the most expensive vehicles; those cases dominate the RMSE.
+- The grouped split prevents exact Codigo and line/version leakage, but Phase 2 reported line-only overlaps (same Marca+Referencia1 with different versions across splits). These metrics measure generalisation to new versions of known lines, not to entirely unseen lines. For a stricter unseen-line evaluation, regroup by Marca+Referencia1 and rerun Phases 2-4.
+- Phase 5 deliverables (README, requirements.txt, notebook, and final layout) are present in the repository.
+
+==================================================================================================
+END OF REPORT
+==================================================================================================

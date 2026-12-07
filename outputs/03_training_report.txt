@@ -1,0 +1,70 @@
+==================================================================================================
+FASECOLDA - PHASE 3 TRAINING REPORT
+==================================================================================================
+Generated at        : 2026-12-07T12:13:09
+Device              : cpu | threads=8
+Train rows          : 35,052
+Validation rows     : 8,007
+Test rows           : reserved for Phase 4 (not used here)
+Target              : precio_millones; training target = log1p(precio_millones); metrics back-transformed to COP
+Features            : 29 (10 categorical embeddings + 19 numeric/ordinal/binary/zero)
+Architecture (best) : embeddings -> 512 -> 512 -> 512 -> 512 -> 512 -> 512 -> 1 | ReLU | residual=True | dropout=0.2
+Optimizer           : Adam lr=0.001, weight_decay=1e-05
+Scheduler           : ReduceLROnPlateau(factor=0.5, patience=5, min_lr=1e-5)
+Early stopping      : val MAPE (back-transformed), patience=15, max_epochs=200
+
+==================================================================================================
+EXPERIMENTS
+==================================================================================================
+name         hidden                res  loss    batch  best_ep  epochs      val_RMSE_COP      val_MAE_COP  val_MAPE   time_s   params
+res_6x512    512x512x512x512x512x512yes  mse        64       25      40        11,299,478        5,272,283    15.07%    412.61,387,109
+plain_4x512  512x512x512x512       no   mse        64       26      41        11,787,588        5,250,964    15.29%    308.6  856,677
+mse_bs64     256x128x64            no   mse        64       53      68        11,716,497        5,290,986    15.63%    128.2   83,301
+res_6x256    256x256x256x256x256x256yes  mse        64       14      29        12,086,681        5,506,941    16.11%    121.9  373,861
+res_8x256    256x256x256x256x256x256x256x256yes  mse        64       14      29        11,724,455        5,541,349    16.11%    152.7  506,469
+plain_5x256  256x256x256x256x256   no   mse        64       25      40        11,211,445        5,306,572    16.20%    206.3  305,509
+
+==================================================================================================
+BEST MODEL
+==================================================================================================
+Run                 : res_6x512
+Loss                : mse on log1p(target) (Huber delta=0.5)
+Batch size          : 64
+Best epoch          : 25 / 40
+Validation MAPE     : 15.07% (selection metric)
+Validation RMSE     : 11,299,478 COP (11.30M)
+Validation MAE      : 5,272,283 COP (5.27M)
+Trainable parameters: 1,387,109
+Training time       : 412.6s
+
+Loss choice: MSE won: with the log1p target it already optimises relative error, and Huber's linear region did not improve validation MAPE.
+
+Selection metric    : validation MAPE on back-transformed predictions (the objective of this iteration).
+Metric tradeoff:
+  lowest MAPE: res_6x512 | 11,299,478 COP | MAE 5,272,283 COP | MAPE 15.07%
+  lowest RMSE: plain_5x256 | 11,211,445 COP | MAE 5,306,572 COP | MAPE 16.20%
+  lowest MAE : plain_4x512 | 11,787,588 COP | MAE 5,250,964 COP | MAPE 15.29%
+
+==================================================================================================
+SAVED ARTIFACTS
+==================================================================================================
+Model               : models/best_model.pt
+Model config        : models/best_model_config.json
+Training history    : models/training_history.json
+Loss curve          : outputs/figures/loss_curve.png
+Experiment curves   : outputs/figures/val_rmse_all.png
+Training log        : outputs/03_training_log.txt
+
+==================================================================================================
+NOTES
+==================================================================================================
+- The training target is log1p(precio_millones); MSE/Huber are computed in that space.
+- Validation metrics back-transform predictions with expm1; the inference floor is not used for selection.
+- Early stopping and the scheduler monitor validation MAPE (the objective of this iteration).
+- RMSE and MAE are still reported to expose the absolute-error tradeoff.
+- The test split was not touched in Phase 3; it is reserved for Phase 4 evaluation.
+- PyTorch CPU was used; the dataset and MLP are small enough that the GPU is not needed.
+
+==================================================================================================
+END OF REPORT
+==================================================================================================

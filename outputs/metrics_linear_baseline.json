@@ -1,0 +1,398 @@
+{
+  "generated_at": "2026-12-06T21:00:17",
+  "test": {
+    "rows": 7984,
+    "vehicles": 1825,
+    "median_price_cop": 24400000.0,
+    "mean_price_cop": 41666909.44388778,
+    "max_price_cop": 915000000.0
+  },
+  "nn": {
+    "n": 7984,
+    "mae_cop": 5482510.648165532,
+    "rmse_cop": 11130895.528985541,
+    "mape_pct": 24.658679555287172,
+    "r2": 0.9540697294914278,
+    "bias_cop": -653721.3195540862
+  },
+  "nn_raw": {
+    "n": 7984,
+    "mae_cop": 5490827.303754543,
+    "rmse_cop": 11133561.917834785,
+    "mape_pct": 28.833136843854774,
+    "r2": 0.9540477218049279,
+    "bias_cop": -662037.9751430963
+  },
+  "lightgbm": {
+    "n": 7984,
+    "mae_cop": 5715076.063718974,
+    "rmse_cop": 12428764.952124719,
+    "mape_pct": 25.516958697151065,
+    "r2": 0.9427342781140263,
+    "bias_cop": -409298.74275553465,
+    "best_params": {
+      "num_leaves": 63,
+      "learning_rate": 0.05,
+      "min_child_samples": 20,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 1.0
+    },
+    "best_iteration": 331,
+    "val_rmse_millones": 11.534724231099275,
+    "train_time_seconds": 1.254683544000045,
+    "candidates": [
+      {
+        "candidate": 1,
+        "params": {
+          "num_leaves": 31,
+          "learning_rate": 0.05,
+          "min_child_samples": 20,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0
+        },
+        "best_iteration": 507,
+        "val_rmse_millones": 11.711566677431124,
+        "train_time_seconds": 1.1189497150000989
+      },
+      {
+        "candidate": 2,
+        "params": {
+          "num_leaves": 63,
+          "learning_rate": 0.05,
+          "min_child_samples": 20,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0
+        },
+        "best_iteration": 331,
+        "val_rmse_millones": 11.534724231099275,
+        "train_time_seconds": 1.254683544000045
+      },
+      {
+        "candidate": 3,
+        "params": {
+          "num_leaves": 127,
+          "learning_rate": 0.03,
+          "min_child_samples": 50,
+          "subsample": 0.8,
+          "subsample_freq": 1,
+          "colsample_bytree": 0.8,
+          "reg_lambda": 1.0
+        },
+        "best_iteration": 417,
+        "val_rmse_millones": 11.622175379695825,
+        "train_time_seconds": 2.4993119539999498
+      }
+    ]
+  },
+  "lightgbm_raw": {
+    "n": 7984,
+    "mae_cop": 5717428.250611258,
+    "rmse_cop": 12429076.73721152,
+    "mape_pct": 26.718236221720577,
+    "r2": 0.9427314049690138,
+    "bias_cop": -411650.92964781885
+  },
+  "comparison": {
+    "winner_by_rmse": "NN",
+    "winner_by_mape": "NN",
+    "delta_mae_pct": 4.241951005261768,
+    "delta_rmse_pct": 11.66006292808557,
+    "delta_mape_pp": 0.8582791418638926,
+    "delta_r2": -0.01133545137740144
+  },
+  "positivity_floor_cop": 30000.0,
+  "nn_predictions_clipped": 51,
+  "nn_negative_predictions": 50,
+  "lightgbm_predictions_clipped": 33,
+  "top10_nn_errors": [
+    {
+      "Codigo": "07801060",
+      "Marca": "PORSCHE",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "911 [991]",
+      "Referencia2": "GT3 RS",
+      "año_modelo": 2016,
+      "precio_cop": 915000000.0,
+      "prediccion_cop": 654712768.5546875,
+      "error_cop": -260287231.4453125,
+      "abs_error_cop": 260287231.4453125,
+      "ape_pct": 28.446691961236336
+    },
+    {
+      "Codigo": "07801060",
+      "Marca": "PORSCHE",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "911 [991]",
+      "Referencia2": "GT3 RS",
+      "año_modelo": 2017,
+      "precio_cop": 915000000.0,
+      "prediccion_cop": 692828674.3164062,
+      "error_cop": -222171325.68359375,
+      "abs_error_cop": 222171325.68359375,
+      "ape_pct": 24.28101920039276
+    },
+    {
+      "Codigo": "00601122",
+      "Marca": "AUDI",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "R8",
+      "Referencia2": "4.2 FSI QUATTRO Rtronic",
+      "año_modelo": 2009,
+      "precio_cop": 256000000.0,
+      "prediccion_cop": 124220504.76074219,
+      "error_cop": -131779495.23925781,
+      "abs_error_cop": 131779495.23925781,
+      "ape_pct": 51.47636532783508
+    },
+    {
+      "Codigo": "05808031",
+      "Marca": "MERCEDES BENZ",
+      "Clase": "CAMPERO",
+      "Referencia1": "G 55",
+      "Referencia2": "[W463] AMG",
+      "año_modelo": 2010,
+      "precio_cop": 260000000.0,
+      "prediccion_cop": 140429351.80664062,
+      "error_cop": -119570648.19335938,
+      "abs_error_cop": 119570648.19335938,
+      "ape_pct": 45.98871084359976
+    },
+    {
+      "Codigo": "09403010",
+      "Marca": "VOLVO",
+      "Clase": "BUS / BUSETA / MICROBUS",
+      "Referencia1": "B430",
+      "Referencia2": "R",
+      "año_modelo": 2014,
+      "precio_cop": 438000000.0,
+      "prediccion_cop": 554867004.3945312,
+      "error_cop": 116867004.39453125,
+      "abs_error_cop": 116867004.39453125,
+      "ape_pct": 26.681964473637272
+    },
+    {
+      "Codigo": "00801366",
+      "Marca": "BMW",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "640I",
+      "Referencia2": "F06 GRAN COUPE",
+      "año_modelo": 2015,
+      "precio_cop": 283100000.0,
+      "prediccion_cop": 175516723.6328125,
+      "error_cop": -107583276.3671875,
+      "abs_error_cop": 107583276.3671875,
+      "ape_pct": 38.001863782122044
+    },
+    {
+      "Codigo": "00801366",
+      "Marca": "BMW",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "640I",
+      "Referencia2": "F06 GRAN COUPE",
+      "año_modelo": 2014,
+      "precio_cop": 263900000.0,
+      "prediccion_cop": 161578842.16308594,
+      "error_cop": -102321157.83691406,
+      "abs_error_cop": 102321157.83691406,
+      "ape_pct": 38.77270096131643
+    },
+    {
+      "Codigo": "05801293",
+      "Marca": "MERCEDES BENZ",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "S 400",
+      "Referencia2": "[W222]",
+      "año_modelo": 2016,
+      "precio_cop": 349900000.0,
+      "prediccion_cop": 250934432.98339844,
+      "error_cop": -98965567.01660156,
+      "abs_error_cop": 98965567.01660156,
+      "ape_pct": 28.283957421149346
+    },
+    {
+      "Codigo": "09403010",
+      "Marca": "VOLVO",
+      "Clase": "BUS / BUSETA / MICROBUS",
+      "Referencia1": "B430",
+      "Referencia2": "R",
+      "año_modelo": 2012,
+      "precio_cop": 392600000.0,
+      "prediccion_cop": 487971557.6171875,
+      "error_cop": 95371557.6171875,
+      "abs_error_cop": 95371557.6171875,
+      "ape_pct": 24.29229689688933
+    },
+    {
+      "Codigo": "01606204",
+      "Marca": "CHEVROLET",
+      "Clase": "CAMIONETA PASAJ.",
+      "Referencia1": "SUBURBAN [11]",
+      "Referencia2": "LT 1500",
+      "año_modelo": 2014,
+      "precio_cop": 198500000.0,
+      "prediccion_cop": 103670928.95507812,
+      "error_cop": -94829071.04492188,
+      "abs_error_cop": 94829071.04492188,
+      "ape_pct": 47.77283176066594
+    }
+  ],
+  "top10_lightgbm_errors": [
+    {
+      "Codigo": "07801060",
+      "Marca": "PORSCHE",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "911 [991]",
+      "Referencia2": "GT3 RS",
+      "año_modelo": 2016,
+      "precio_cop": 915000000.0,
+      "prediccion_cop": 670680655.0567131,
+      "error_cop": -244319344.9432869,
+      "abs_error_cop": 244319344.9432869,
+      "ape_pct": 26.701567753364685
+    },
+    {
+      "Codigo": "07801060",
+      "Marca": "PORSCHE",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "911 [991]",
+      "Referencia2": "GT3 RS",
+      "año_modelo": 2017,
+      "precio_cop": 915000000.0,
+      "prediccion_cop": 682328782.1409308,
+      "error_cop": -232671217.85906923,
+      "abs_error_cop": 232671217.85906923,
+      "ape_pct": 25.428548399898276
+    },
+    {
+      "Codigo": "08103015",
+      "Marca": "SCANIA",
+      "Clase": "BUS / BUSETA / MICROBUS",
+      "Referencia1": "K400",
+      "Referencia2": "IB DOBLE PISO",
+      "año_modelo": 2017,
+      "precio_cop": 810300000.0,
+      "prediccion_cop": 597035519.3622477,
+      "error_cop": -213264480.6377523,
+      "abs_error_cop": 213264480.6377523,
+      "ape_pct": 26.319200374892297
+    },
+    {
+      "Codigo": "08103015",
+      "Marca": "SCANIA",
+      "Clase": "BUS / BUSETA / MICROBUS",
+      "Referencia1": "K400",
+      "Referencia2": "IB DOBLE PISO",
+      "año_modelo": 2016,
+      "precio_cop": 755200000.0,
+      "prediccion_cop": 586638314.6891133,
+      "error_cop": -168561685.31088674,
+      "abs_error_cop": 168561685.31088674,
+      "ape_pct": 22.320138415106825
+    },
+    {
+      "Codigo": "07801052",
+      "Marca": "PORSCHE",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "911 [991]",
+      "Referencia2": "TARGA 4",
+      "año_modelo": 2015,
+      "precio_cop": 500000000.0,
+      "prediccion_cop": 342133162.5987856,
+      "error_cop": -157866837.40121442,
+      "abs_error_cop": 157866837.40121442,
+      "ape_pct": 31.573367480242887
+    },
+    {
+      "Codigo": "07801069",
+      "Marca": "PORSCHE",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "PANAMERA",
+      "Referencia2": "S",
+      "año_modelo": 2015,
+      "precio_cop": 460000000.0,
+      "prediccion_cop": 321241940.22121376,
+      "error_cop": -138758059.77878624,
+      "abs_error_cop": 138758059.77878624,
+      "ape_pct": 30.164795604083967
+    },
+    {
+      "Codigo": "04422086",
+      "Marca": "KENWORTH",
+      "Clase": "REMOLCADOR",
+      "Referencia1": "T460",
+      "Referencia2": "T460",
+      "año_modelo": 2015,
+      "precio_cop": 156800000.0,
+      "prediccion_cop": 294054686.3241693,
+      "error_cop": 137254686.32416928,
+      "abs_error_cop": 137254686.32416928,
+      "ape_pct": 87.53487648225081
+    },
+    {
+      "Codigo": "00601160",
+      "Marca": "AUDI",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "R8",
+      "Referencia2": "4.2 FSI QUATTRO STRONIC",
+      "año_modelo": 2012,
+      "precio_cop": 304000000.0,
+      "prediccion_cop": 178890230.99014452,
+      "error_cop": -125109769.00985548,
+      "abs_error_cop": 125109769.00985548,
+      "ape_pct": 41.15452927955772
+    },
+    {
+      "Codigo": "00601160",
+      "Marca": "AUDI",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "R8",
+      "Referencia2": "4.2 FSI QUATTRO STRONIC",
+      "año_modelo": 2013,
+      "precio_cop": 326200000.0,
+      "prediccion_cop": 209306226.0917883,
+      "error_cop": -116893773.90821171,
+      "abs_error_cop": 116893773.90821171,
+      "ape_pct": 35.835001198102916
+    },
+    {
+      "Codigo": "00601122",
+      "Marca": "AUDI",
+      "Clase": "AUTOMOVIL",
+      "Referencia1": "R8",
+      "Referencia2": "4.2 FSI QUATTRO Rtronic",
+      "año_modelo": 2009,
+      "precio_cop": 256000000.0,
+      "prediccion_cop": 139759898.3177629,
+      "error_cop": -116240101.68223709,
+      "abs_error_cop": 116240101.68223709,
+      "ape_pct": 45.40628971962386
+    }
+  ],
+  "lightgbm_feature_importance_top10": {
+    "potencia": 227418496.11010742,
+    "edad": 189673783.27200317,
+    "linea_code": 123455070.16295624,
+    "marca_code": 69371020.84241486,
+    "cilindraje": 45476699.47354126,
+    "peso": 22447659.478363037,
+    "capacidad_pasajeros": 21503211.087265015,
+    "año_modelo": 14503019.84210205,
+    "clase_code": 10975683.77545929,
+    "combustible_code": 9615987.707992554
+  },
+  "plots": {
+    "pred_vs_actual": "outputs/figures/pred_vs_actual.png",
+    "residuals": "outputs/figures/residuals.png",
+    "loss_curve": "outputs/figures/loss_curve.png"
+  },
+  "models": {
+    "nn": "models/best_model.pt",
+    "lightgbm": "models/lightgbm_model.txt"
+  }
+}

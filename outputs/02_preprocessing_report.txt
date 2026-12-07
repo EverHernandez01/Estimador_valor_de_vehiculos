@@ -1,0 +1,166 @@
+==================================================================================================
+FASECOLDA - PHASE 2 PREPROCESSING REPORT
+==================================================================================================
+Source                 : data/raw/Guia_CSV_251_2.csv
+Generated at           : 2026-12-05T01:59:55
+Random seed            : 42
+Target                 : precio in COP (training column: precio_millones)
+Model years used       : 1970-2017 (2018 excluded by decision)
+Reference year for age : 2019
+Split method           : grouped by Marca + Referencia1 + Referencia2
+
+==================================================================================================
+1. LONG DATASET (MELT 1970-2017)
+==================================================================================================
+Raw rows                  : 12,433
+Long rows (positive only): 51,043
+Vehicles in long data     : 12,328
+Model years               : 1970-2017 | median 2006
+2018 values excluded      : 12,433
+Zero cells 1970-2017     : 545,741
+Vehicles dropped (only 2018): 105 (they have no 1970-2017 observation)
+
+Price distribution (COP):
+  mean=41,313,763 | median=25,400,000 | p25=10,700,000 | p75=52,550,000
+  p1=620,000 | p5=2,400,000 | p95=132,500,000 | p99=236,132,000 | max=1,273,900,000
+  in millions: mean=41.31M | median=25.40M | max=1,273.90M
+
+Top 5 highest prices in the long dataset:
+     1,273,900,000 COP | 2016 | FERRARI / AUTOMOVIL / 488 GTB
+       915,000,000 COP | 2016 | PORSCHE / AUTOMOVIL / 911 [991] GT3 RS
+       915,000,000 COP | 2017 | PORSCHE / AUTOMOVIL / 911 [991] GT3 RS
+       886,300,000 COP | 2006 | BMW / AUTOMOVIL / 760Li E67 HIGH SECURITY
+       842,500,000 COP | 2017 | VOLVO / BUS / BUSETA / MICROBUS / B420 R DOBLE PISO
+
+==================================================================================================
+2. TRAIN / VALIDATION / TEST SPLIT
+==================================================================================================
+Groups: total=7,995 | train=5,596 | val=1,199 | test=1,200
+
+train: rows=35,052 (68.7%) | vehicles=8,634 | groups=5,596
+       years: min=1970 | median=2006 | max=2017
+       price: mean=41,397,853 | median=25,400,000 | p25=10,900,000 | p75=52,000,000 | max=1,273,900,000
+       Novedad: N=11,157 (31.8%), M=20,415 (58.2%), A=3,480 (9.9%)
+       unique Marca=341 | unique Clase=19
+val  : rows=8,007 (15.7%) | vehicles=1,869 | groups=1,199
+       years: min=1970 | median=2006 | max=2017
+       price: mean=40,593,511 | median=26,400,000 | p25=10,200,000 | p75=54,900,000 | max=800,700,000
+       Novedad: N=2,286 (28.6%), M=4,904 (61.2%), A=817 (10.2%)
+       unique Marca=190 | unique Clase=17
+test : rows=7,984 (15.6%) | vehicles=1,825 | groups=1,200
+       years: min=1970 | median=2005 | max=2017
+       price: mean=41,666,909 | median=24,400,000 | p25=10,500,000 | p75=53,200,000 | max=915,000,000
+       Novedad: N=2,371 (29.7%), M=4,844 (60.7%), A=769 (9.6%)
+       unique Marca=189 | unique Clase=17
+
+==================================================================================================
+3. LEAKAGE CHECKS
+==================================================================================================
+train/val: group overlap=0 | Codigo overlap=0 | line-only overlap=591
+train/test: group overlap=0 | Codigo overlap=0 | line-only overlap=556
+val/test: group overlap=0 | Codigo overlap=0 | line-only overlap=270
+Note: line-only overlap counts Marca+Referencia1 keys shared by different versions; the chosen group key is stricter (includes Referencia2).
+Forbidden columns in NN features  : none
+Forbidden columns in LGBM features: none
+Dropped from processed frames     : HomologoCodigo, Estado, IdServicio, Um, Bcpp, precio_miles
+Codigo and grupo are kept only as split/audit keys, never as model inputs.
+
+==================================================================================================
+4. CATEGORICAL CARDINALITY AND EMBEDDING PLAN
+==================================================================================================
+column            raw_card  mapped_card  rare_cats  otros_share  emb_dim
+marca                  341          152        191         4.6%       16
+linea                2,366          497      1,871        38.0%       16
+version              3,599          319      3,282        56.1%       16
+clase                   19           18          3         0.0%        8
+combustible              6            7          0         0.0%        4
+tipo_caja                4            5          0         0.0%        4
+nacionalidad            29           28          2         0.1%        8
+servicio                 2            4          0         0.0%        2
+traccion                10           10          1         0.0%        4
+novedad                  3            5          0         0.0%        4
+
+Mappings were fitted on TRAIN unique vehicles only. Categories with fewer than 5 train vehicles are folded into OTROS; missing values use UNKNOWN and unseen values at inference use OTROS.
+Referencia1 is treated as the line and Referencia2 as the version; Referencia3 is kept for traceability but excluded from model features.
+
+==================================================================================================
+5. FEATURE SET
+==================================================================================================
+Categorical embeddings (10):
+  marca            cardinality=   152 | embedding_dim= 16
+  linea            cardinality=   497 | embedding_dim= 16
+  version          cardinality=   319 | embedding_dim= 16
+  clase            cardinality=    18 | embedding_dim=  8
+  combustible      cardinality=     7 | embedding_dim=  4
+  tipo_caja        cardinality=     5 | embedding_dim=  4
+  nacionalidad     cardinality=    28 | embedding_dim=  8
+  servicio         cardinality=     4 | embedding_dim=  2
+  traccion         cardinality=    10 | embedding_dim=  4
+  novedad          cardinality=     5 | embedding_dim=  4
+  total embedding features: 82
+
+Standardised numeric features (9):
+  cilindraje             mean=     2606.2770 | scale=     2542.4078
+  potencia               mean=      125.2699 | scale=       95.2505
+  peso                   mean=     2101.0318 | scale=     2650.3925
+  edad                   mean=       15.0089 | scale=        9.2615
+  año_modelo             mean=     2003.9911 | scale=        9.2615
+  capacidad_pasajeros    mean=        4.3565 | scale=        4.9835
+  capacidad_carga        mean=     3720.7616 | scale=     8836.7336
+  ejes                   mean=        2.0903 | scale=        0.3814
+  puertas                mean=        2.7936 | scale=        1.7172
+
+Ordinal features  (2): novedad_ord, peso_categoria
+Binary features   (3): es_4x4, aire_acondicionado_bin, importado_bin
+Zero indicators   (5): peso_is_zero, potencia_is_zero, cilindraje_is_zero, ejes_is_zero, puertas_is_zero
+
+NN input dimension (embeddings + numeric + ordinal + binary + zeros): 101
+NN feature columns   : 29
+LGBM feature columns : 29
+The NN uses scaled numerics; LightGBM uses the same numeric information unscaled (trees are invariant to monotonic transformations). Both use the same categorical codes.
+
+==================================================================================================
+6. SAVED FILES
+==================================================================================================
+train .parquet: 35,052 rows x 74 columns | 1.51 MiB
+val   .parquet: 8,007 rows x 74 columns | 419.8 KiB
+test  .parquet: 7,984 rows x 74 columns | 416.8 KiB
+preprocessing_metadata.json: 31.1 KiB
+
+Train dtypes:
+  object    : 23 columns
+  int64     : 19 columns
+  int8      : 10 columns
+  int16     : 10 columns
+  float32   : 9 columns
+  float64   : 2 columns
+  string    : 1 columns
+
+==================================================================================================
+7. FEATURE MATRIX VALIDATION
+==================================================================================================
+train: missing_features=none | NaN_in_features=0 | invalid_binary=none | invalid_codes=none
+       precio>0=True | precio_millones>0=True | precio=precio_millones*1e6=True | Codigo 8 digits=True
+val  : missing_features=none | NaN_in_features=0 | invalid_binary=none | invalid_codes=none
+       precio>0=True | precio_millones>0=True | precio=precio_millones*1e6=True | Codigo 8 digits=True
+test : missing_features=none | NaN_in_features=0 | invalid_binary=none | invalid_codes=none
+       precio>0=True | precio_millones>0=True | precio=precio_millones*1e6=True | Codigo 8 digits=True
+Frames containing 2018/Bcpp/precio_miles: none
+Scaler mean finite=True | scaler scale finite=True
+
+==================================================================================================
+8. DECISIONS AND NOTES
+==================================================================================================
+- 2018 was excluded from the melt because Phase 1 showed it is a current commercial value, not a model year.
+- The target is precio in COP; precio_millones is stored for numerically stable MSE/Huber training.
+- StandardScaler was chosen over MinMaxScaler: it centres and scales features for gradient descent and is less sensitive to the heavy-tailed price/spec outliers.
+- Zeros in Peso, Potencia, Cilindraje, Ejes and Puertas are kept and flagged with binary indicators; CapacidadCarga/CapacidadPasajeros zeros are meaningful and kept as-is.
+- Rare categories are grouped using TRAIN unique vehicles, not long rows, so a rare vehicle with many model years does not become frequent.
+- Novedad is represented twice: the requested ordinal (N=2, M=1, A=0) and a low-cardinality embedding.
+- Transmision keeps a full embedding plus the requested es_4x4 binary, because the data contains 2X1, 6X4, 3X1, 8X4 and other variants.
+- Bcpp, the original year columns, Codigo and precio_miles are never model inputs; Bcpp and precio_miles were dropped from the processed frames.
+- The grouped split uses Marca+Referencia1+Referencia2; line-only overlap across splits is reported as a softer leakage diagnostic.
+
+==================================================================================================
+END OF REPORT
+==================================================================================================
